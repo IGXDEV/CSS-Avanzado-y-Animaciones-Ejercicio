@@ -1,0 +1,195 @@
+/* ------ Variables y REset ----*/
+
+:root {
+    /* Paleta de colores ( tema claro por defecto ) */
+    --bg-body: #f0f2f5;
+    --bg-card: #ffffff;
+    --text-main: #333333;
+    --text-secondary: #666666;
+    --primary: #3498db;
+    --accent: #2ecc71;
+    --sidebar-width: 250px;
+    --header-height: 60px;
+    --shadow: 0 2px 5px rgba(0,0,0, 0.1);
+}
+
+/* Tema Oscuro (se activa con atributo data-theme="dark") */
+[data-theme="dark"] {
+    --bg-body: #1a1a1a;
+    --bg-card: #2c2c2c;
+    --text-main: #ffffff;
+    --text-secondary: #aaaaaa;
+    --shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+/* ----- layout principal con Grid ----*/
+.container {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    min-height: 100vh;
+}
+
+/* -------SiderBar-----*/
+.sidebar {
+    background-color: var(--bg-card);
+    padding: 1rem;
+    border-right: 1px solid rgba(0,0,0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.nav-link {
+    display: block;
+    padding: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: var(--primary);
+    color: white;
+    transform: translateX(5px);
+}
+
+/*------ main content ---- */
+.main-content {
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    height: var(--header-height);
+}
+
+.btn, .btn-icon {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    background: var(--bg-card);
+    border: 1px solid var(--text-secondary);
+    color: var(--text-main);
+    border-radius: 4px;
+
+}
+
+.btn-icon {
+    display: none;
+    border: none;
+    font-size: 1.5rem;
+}
+
+/* ----- Grid Cards ------*/
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.card {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+         }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    } 
+    
+}
+
+/*------ Graficos CSS puros ----*/
+.chart-bar-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 100px;
+    margin-top: 1rem;
+}
+
+.bar {
+    width: 15%;
+    background-color: var(--primary);
+    height: var(--height);
+    border-radius: 4px 4px 0 0;
+    opacity: 0.7;
+    transition: height 1s ease-out;
+}
+
+.bar:hover {
+    opacity: 1;
+}
+
+/* Pie Chart (Conic Gradient) */
+.chart-pie {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--primary) 0% 60%, 
+        var(--accent) 60% 100%
+    );
+    margin: 0 auto;
+}
+
+/* --- Responsive Media Queries (Task 3) --- */
+@media screen and (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr; /* 1 sola columna */
+    }
+    
+    .sidebar {
+        position: fixed;
+        left: -250px; /* Oculto fuera de pantalla */
+        top: 0;
+        bottom: 0;
+        width: 250px;
+        z-index: 1000;
+    }
+    
+    .sidebar.active {
+        transform: translateX(250px); /* Slide in */
+    }
+    
+    .btn-icon {
+        display: block; /* Mostrar botón menú */
+    }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dashboard administrativo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">JsAdmin</div>
+            <nav>
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">Usuarios</a>
+                <a href="#" class="nav-link">Configuracion</a>
+                <a href="#" class="nav-link">Reportes</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header>
+                <button id="menu-toggle" class="btn-icon">☰</button>
+                <h2>Resumen General</h2>
+                <button id="theme-toggle" class="btn">Modo Oscuro</button>
+            </header>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Ventas Totales</h3>
+                    <p class="big-number">$24.500</p>
+                    <span class="badge">+15%</span>
+                </div>
+                <div class="card">
+                    <h3>Trafico Semanal</h3>
+                    <div class="chart-bar-container">
+                        <div class="bar" style="--height: 40%"></div>
+                        <div class="bar" style="--height: 70%"></div>
+                        <div class="bar" style="--height: 50%"></div>
+                        <div class="bar" style="--height: 90%"></div>
+                        <div class="bar" style="--height: 60%"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Dispositivos</h3>
+                    <div class="chart-pie"></div>
+                    <div class="legend">
+                        <span class="dot mobile">-Movil</span>
+                        <span class="dot desktop"> -PC</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Ultimos usuarios</h3>
+                    <ul class="user-list">
+                        <li>Ana G. <span class="status online"></span></li>
+                        <li>Carlos M. <span class="status offline"></span></li>
+                        <li>Luisa P. <span class="status online"></span></li>
+                    </ul>
+                 </div>
+            </div>      
+     </main>
+
+    </div>
+    <script src="script.js"></script>
+    </body>
+</html>
